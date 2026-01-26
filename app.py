@@ -1,7 +1,10 @@
 import streamlit as st
+from dotenv import load_dotenv
+import os
 
-
+BACKEND_URL = os.getenv("BACKEND_URL")
 # ---------- Theme State ----------
+
 if "dark_mode" not in st.session_state:
     st.session_state.dark_mode = False
 
@@ -157,7 +160,7 @@ def call_legal_qa_backend(question: str):
     and returns the structured legal response.
     """
 
-    url = "http://localhost:8000/qa"
+    url = f"{BACKEND_URL}/qa"
 
     payload = {
         "question": question
@@ -199,7 +202,7 @@ def call_document_analysis_backend(uploaded_file):
     and returns risk analysis result.
     """
 
-    url = "http://localhost:8000/analyze"
+    url = f"{BACKEND_URL}/analyze"
 
     files = {
         "file": (uploaded_file.name, uploaded_file, uploaded_file.type)
